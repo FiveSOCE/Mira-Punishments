@@ -1,6 +1,6 @@
 # MiraPunishments
 
-Persistent moderation punishments, case history and MiraCore audit integration.
+MiraPunishments provides persistent moderation cases for bans, mutes, warnings, kicks and staff notes. Punishments retain case history and support temporary durations, revocation, lookup by case ID, and MiraCore auditing and lifecycle events.
 
 ## Downloads and compatibility
 
@@ -9,19 +9,29 @@ Persistent moderation punishments, case history and MiraCore audit integration.
 | **Paper 1.18.2** | 17 | `MiraPunishments_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Punishments/releases/download/dev-1.18.2/MiraPunishments_1.18.2.jar) |
 | **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Browse releases](https://github.com/FiveSOCE/Mira-Punishments/releases) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
-
-**Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
+**Release status:** The Paper 1.18.2 JAR is directly linked above. A direct modern release JAR is not yet verified or published, so the modern row links to releases rather than implying an available download. Compiled compatibility does not guarantee in-game testing. Paper 1.19–1.21.10 is not verified.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Punishments/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Punishments) · [All releases](https://github.com/FiveSOCE/Mira-Punishments/releases)
 
 ## Dependencies and installation
 
-- Paper 1.21.11
-- Java 21
-- MiraCore 0.2.0 or newer
-- MiraStaff optional integration layer
-- MiraReports optional integration layer
+**Version compatibility:** Paper **1.18.2** uses Java **17** and the legacy release. The modern line targets **Paper 1.21.11–26.2** with Java 21 as its baseline; the actual modern server may require Java 25. Use only a verified build for your server.
+
+**Safe upgrade:** Never install both builds simultaneously. Back up plugin data before replacing the JAR.
+
+- **Required:** The matching Paper and Java runtime plus **MiraCore**. The plugin descriptor declares MiraCore as a hard dependency.
+- **Optional integrations:** MiraStaff and MiraReports.
+- **Installation:** Use a MiraCore build compatible with your server. Back up `plugins/MiraPunishments/`, remove old plugin JARs and restart with only the matching version installed.
+
+## Permissions
+
+| Permission | Default | Purpose |
+| --- | --- | --- |
+| `mirapunishments.staff` | OP | Inspect cases, view history, add notes and reload. |
+| `mirapunishments.warn` | OP | Warn players. |
+| `mirapunishments.mute` | OP | Mute and unmute players. |
+| `mirapunishments.ban` | OP | Ban and unban players. |
+| `mirapunishments.kick` | OP | Kick players with case recording. |
 
 ## How MiraPunishments Works
 
@@ -48,16 +58,6 @@ Active bans are enforced when a player joins and active mutes are enforced on Pa
 | `/punish note <player> <note>` | `mirapunishments.staff` | Adds a persistent staff-note case. |
 | `/punish history <player> [page]` | `mirapunishments.staff` | Alternate history entry point. |
 | `/punish reload` | `mirapunishments.staff` | Reloads punishment records from disk. |
-
-## Permissions
-
-| Permission | Default | What it does |
-| --- | --- | --- |
-| `mirapunishments.staff` | OP | General punishment administration, case lookup, history and notes. |
-| `mirapunishments.warn` | OP | Allows warning players. |
-| `mirapunishments.mute` | OP | Allows muting and unmuting players. |
-| `mirapunishments.ban` | OP | Allows banning and unbanning players. |
-| `mirapunishments.kick` | OP | Allows recorded MiraPunishments kicks. |
 
 ## API / Integration
 
