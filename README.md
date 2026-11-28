@@ -8,10 +8,8 @@ The sections below cover version-specific downloads, dependencies, commands, per
 
 | Server target | Java | Release artifact | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | No version-named release JAR verified | [Browse 1.18.2 GitHub Actions builds](https://github.com/FiveSOCE/Mira-Punishments/actions) |
+| **Paper 1.18.2** | 17 | `MiraPunishments_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Punishments/releases/download/dev-1.18.2/MiraPunishments_1.18.2.jar) |
 | **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | No modern release JAR verified | [Browse releases](https://github.com/FiveSOCE/Mira-Punishments/releases) |
-
-**Release status:** The direct 1.18.2 download is not currently verified as a published release asset. Check the CI artifact from a successful 1.18.2 run instead of installing a JAR intended for another version. Do not assume successful CI means gameplay support.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Punishments/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Punishments) · [All releases](https://github.com/FiveSOCE/Mira-Punishments/releases)
 
