@@ -2,28 +2,20 @@
 
 Persistent moderation punishments, case history and MiraCore audit integration.
 
-The sections below cover version-specific downloads, dependencies, commands, permissions and plugin features for the Mira server ecosystem.
-
 ## Downloads and compatibility
 
-| Server target | Java | Release artifact | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraPunishments_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Punishments/releases/download/dev-1.18.2/MiraPunishments_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | No modern release JAR verified | [Browse releases](https://github.com/FiveSOCE/Mira-Punishments/releases) |
+| **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Browse releases](https://github.com/FiveSOCE/Mira-Punishments/releases) |
+
+**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+
+**Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Punishments/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Punishments) · [All releases](https://github.com/FiveSOCE/Mira-Punishments/releases)
 
-## Download
-
-**Latest compatibility release: v0.1.2**
-
-[**Download MiraPunishments-0.1.2.jar**](https://github.com/FiveSOCE/Mira-Punishments/releases/download/v0.1.2/MiraPunishments-0.1.2.jar)
-
-[View all releases](https://github.com/FiveSOCE/Mira-Punishments/releases)
-
-MiraPunishments is the moderation punishment and case-history system for the Mira Paper server suite. It provides persistent bans, mutes, warnings, kicks, staff notes, temporary durations and auditable moderation records.
-
-## Requirements / Dependencies
+## Dependencies and installation
 
 - Paper 1.21.11
 - Java 21
@@ -85,4 +77,3 @@ Typed Bukkit lifecycle events:
 ## Persistence
 
 Punishment records are stored in `plugins/MiraPunishments/punishments.yml`. Expiry uses absolute timestamps, so temporary punishments remain correct across restarts.
-
