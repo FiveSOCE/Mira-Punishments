@@ -1,21 +1,21 @@
-# MiraPunishments
+# ValkyriaPunishments
 
-MiraPunishments provides persistent moderation cases for bans, mutes, warnings, kicks and staff notes. Punishments retain case history and support temporary durations, revocation, lookup by case ID, and MiraCore auditing and lifecycle events.
+ValkyriaPunishments provides persistent moderation cases for bans, mutes, warnings, kicks and staff notes. Punishments retain case history and support temporary durations, revocation, lookup by case ID, and MiraCore auditing and lifecycle events.
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraPunishments_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Punishments/releases/download/dev-1.18.2/MiraPunishments_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Browse releases](https://github.com/FiveSOCE/Mira-Punishments/releases) |
+| **Paper 1.18.2** | 17 | `MiraPunishments_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Punishments/releases/download/dev-1.18.2/MiraPunishments_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaPunishments_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Punishments/actions) |
 
-**Release status:** The Paper 1.18.2 JAR is directly linked above. A direct modern release JAR is not yet verified or published, so the modern row links to releases rather than implying an available download. Compiled compatibility does not guarantee in-game testing. Paper 1.19–1.21.10 is not verified.
+**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Punishments/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Punishments) · [All releases](https://github.com/FiveSOCE/Mira-Punishments/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Punishments/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Punishments) · [All releases](https://github.com/FiveSOCE/Valkyria-Punishments/releases)
 
 ## Dependencies and installation
 
-**Version compatibility:** Paper **1.18.2** uses Java **17** and the legacy release. The modern line targets **Paper 1.21.11–26.2** with Java 21 as its baseline; the actual modern server may require Java 25. Use only a verified build for your server.
+**Version compatibility:** Paper **1.18.2** uses Java **17** and the legacy release. The modern line targets **Paper 1.21.11–26.3** with Java 21 as its baseline; the actual modern server may require Java 25. Use only a verified build for your server.
 
 **Safe upgrade:** Never install both builds simultaneously. Back up plugin data before replacing the JAR.
 
@@ -33,7 +33,7 @@ MiraPunishments provides persistent moderation cases for bans, mutes, warnings, 
 | `mirapunishments.ban` | OP | Ban and unban players. |
 | `mirapunishments.kick` | OP | Kick players with case recording. |
 
-## How MiraPunishments Works
+## How ValkyriaPunishments Works
 
 Staff actions are stored as persistent punishment cases rather than disposable command results. Bans and mutes can be temporary using durations such as `30m`, `12h`, `7d` or `2w`, or permanent with `perm`. Warnings, kicks and staff notes are also written into the player's moderation history. Revoking a ban or mute preserves the historical record.
 
@@ -48,7 +48,7 @@ Active bans are enforced when a player joins and active mutes are enforced on Pa
 | Command | Permission | What it does |
 | --- | --- | --- |
 | `/miraban <player> <duration|perm> <reason>` | `mirapunishments.ban` | Issues a temporary/permanent ban case. |
-| `/miraunban <player>` | `mirapunishments.ban` | Revokes active MiraPunishments bans while retaining history. |
+| `/miraunban <player>` | `mirapunishments.ban` | Revokes active ValkyriaPunishments bans while retaining history. |
 | `/mute <player> <duration|perm> <reason>` | `mirapunishments.mute` | Issues a temporary/permanent mute case. |
 | `/unmute <player>` | `mirapunishments.mute` | Revokes active mutes while retaining history. |
 | `/warn <player> <reason>` | `mirapunishments.warn` | Issues a warning case. |
@@ -77,3 +77,7 @@ Typed Bukkit lifecycle events:
 ## Persistence
 
 Punishment records are stored in `plugins/MiraPunishments/punishments.yml`. Expiry uses absolute timestamps, so temporary punishments remain correct across restarts.
+
+## Migration compatibility
+
+Legacy moderation API and events, case records, expiry timestamps and permission nodes remain intact. `/valkyriaban`, `/valkyriaunban` and `/valkyriakick` retain their former aliases. Back up both data directories before migration. Existing files are copied without overwriting destination files. If the initial destination punishment database conflicts with the legacy database, startup stops rather than silently discarding cases. Do not install both JARs. Verify ban and mute enforcement on staging before reopening the server.

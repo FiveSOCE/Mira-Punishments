@@ -30,7 +30,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
 
-public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener, TabExecutor {
+public class MiraPunishmentsPlugin extends JavaPlugin implements Listener, TabExecutor {
     private MiraCore core;
     private PunishmentService service;
 
@@ -47,7 +47,7 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
                 "Persistent cases, active enforcement, expiry lifecycle and audit integration ready");
 
         getServer().getPluginManager().registerEvents(this, this);
-        for (String commandName : List.of("punish", "history", "warn", "mute", "unmute", "miraban", "miraunban", "mirakick")) {
+        for (String commandName : List.of("punish", "history", "warn", "mute", "unmute", "valkyriaban", "valkyriaunban", "valkyriakick")) {
             var pluginCommand = getCommand(commandName);
             if (pluginCommand != null) {
                 pluginCommand.setExecutor(this);
@@ -58,7 +58,7 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
         long expiryTicks = Math.max(5L, getConfig().getLong("expiry.scan-seconds", 30L)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, this::scanExpiries, 20L, expiryTicks);
 
-        getLogger().info("MiraPunishments v" + getPluginMeta().getVersion()
+        getLogger().info("ValkyriaPunishments v" + getPluginMeta().getVersion()
                 + " enabled with " + service.caseCount() + " historical case(s).");
     }
 
@@ -95,10 +95,10 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
             case "history" -> history(sender, args);
             case "warn" -> issue(sender, args, PunishmentType.WARN);
             case "mute" -> issue(sender, args, PunishmentType.MUTE);
-            case "miraban" -> issue(sender, args, PunishmentType.BAN);
+            case "valkyriaban" -> issue(sender, args, PunishmentType.BAN);
             case "unmute" -> revoke(sender, args, PunishmentType.MUTE);
-            case "miraunban" -> revoke(sender, args, PunishmentType.BAN);
-            case "mirakick" -> kick(sender, args);
+            case "valkyriaunban" -> revoke(sender, args, PunishmentType.BAN);
+            case "valkyriakick" -> kick(sender, args);
             case "punish" -> punish(sender, args);
             default -> false;
         };
@@ -115,10 +115,10 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
             }
             return List.of();
         }
-        if (args.length == 1 && Set.of("history", "warn", "mute", "unmute", "miraban", "miraunban", "mirakick").contains(name)) {
+        if (args.length == 1 && Set.of("history", "warn", "mute", "unmute", "valkyriaban", "valkyriaunban", "valkyriakick").contains(name)) {
             return complete(args[0], Bukkit.getOnlinePlayers().stream().map(Player::getName).toList());
         }
-        if (args.length == 2 && Set.of("mute", "miraban").contains(name)) {
+        if (args.length == 2 && Set.of("mute", "valkyriaban").contains(name)) {
             return complete(args[1], List.of("30m", "1h", "12h", "1d", "7d", "30d", "perm"));
         }
         return List.of();
@@ -138,7 +138,7 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
                 service.reload();
                 scanExpiries();
                 audit(sender, "PUNISHMENTS_RELOADED", "MiraPunishments", Map.of());
-                msg(sender, "&aMiraPunishments reloaded.");
+                msg(sender, "&aValkyriaPunishments reloaded.");
                 yield true;
             }
             default -> {
@@ -269,7 +269,7 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
 
     private boolean kick(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            msg(sender, "&eUsage: /mirakick <player> <reason>");
+            msg(sender, "&eUsage: /valkyriakick <player> <reason>");
             return true;
         }
         Player target = Bukkit.getPlayerExact(args[0]);
@@ -379,11 +379,11 @@ public final class MiraPunishmentsPlugin extends JavaPlugin implements Listener,
     }
 
     private String commandName(PunishmentType type) {
-        return type == PunishmentType.BAN ? "miraban" : type.name().toLowerCase(Locale.ROOT);
+        return type == PunishmentType.BAN ? "valkyriaban" : type.name().toLowerCase(Locale.ROOT);
     }
 
     private void punishHelp(CommandSender sender) {
-        msg(sender, "&6MiraPunishments &7/punish <history|case|active|note|reload> ...");
+        msg(sender, "&6ValkyriaPunishments &7/punish <history|case|active|note|reload> ...");
     }
 
     private void audit(CommandSender sender, String action, String target, Map<String, String> metadata) {

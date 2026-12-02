@@ -1,6 +1,7 @@
-name: MiraPunishments
+name: ValkyriaPunishments
+provides: [MiraPunishments]
 version: 0.1.2
-main: gg.mira.punishments.MiraPunishmentsPlugin
+main: gg.valkyria.punishments.ValkyriaPunishmentsPlugin
 api-version: '1.21'
 author: FiveSOCE
 description: Persistent moderation punishments, case history and MiraCore audit integration.
@@ -27,17 +28,20 @@ commands:
     description: Unmute a player
     usage: /unmute <player>
     permission: mirapunishments.mute
-  miraban:
-    description: Ban a player through MiraPunishments
-    usage: /miraban <player> <duration|perm> <reason>
+  valkyriaban:
+    aliases: [miraban]
+    description: Ban a player through ValkyriaPunishments
+    usage: /valkyriaban <player> <duration|perm> <reason>
     permission: mirapunishments.ban
-  miraunban:
-    description: Unban a player through MiraPunishments
-    usage: /miraunban <player>
+  valkyriaunban:
+    aliases: [miraunban]
+    description: Unban a player through ValkyriaPunishments
+    usage: /valkyriaunban <player>
     permission: mirapunishments.ban
-  mirakick:
+  valkyriakick:
+    aliases: [mirakick]
     description: Kick a player and record the action
-    usage: /mirakick <player> <reason>
+    usage: /valkyriakick <player> <reason>
     permission: mirapunishments.kick
 permissions:
   mirapunishments.staff:
@@ -50,3 +54,28 @@ permissions:
     default: op
   mirapunishments.kick:
     default: op
+
+  valkyriapunishments.staff:
+    default: false
+    children:
+      mirapunishments.staff: true
+
+  valkyriapunishments.warn:
+    default: false
+    children:
+      mirapunishments.warn: true
+
+  valkyriapunishments.mute:
+    default: false
+    children:
+      mirapunishments.mute: true
+
+  valkyriapunishments.ban:
+    default: false
+    children:
+      mirapunishments.ban: true
+
+  valkyriapunishments.kick:
+    default: false
+    children:
+      mirapunishments.kick: true

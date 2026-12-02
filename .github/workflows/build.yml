@@ -24,7 +24,7 @@ jobs:
           gradle-version: '8.10'
       - run: gradle clean compileJava -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
 
-  compatibility-26-2:
+  compatibility-26-3:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,10 +35,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.1.0'
-      - run: gradle clean compileJava -PpaperApiVersion=26.2.build.121-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
+      - run: gradle clean compileJava -PpaperApiVersion=26.3.build.264-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
 
   build:
-    needs: [compatibility-1-21-11, compatibility-26-2]
+    needs: [compatibility-1-21-11, compatibility-26-3]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -53,18 +53,27 @@ jobs:
       - run: gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraPunishments-0.1.2
-          path: build/libs/MiraPunishments-0.1.2.jar
+          name: ValkyriaPunishments_1.21.11-26.3
+          path: build/libs/ValkyriaPunishments_1.21.11-26.3.jar
           if-no-files-found: error
       - name: Publish release
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v0.1.2"
-          JAR="build/libs/MiraPunishments-0.1.2.jar"
+          TAG="valkyria-modern-1.21.11-26.3"
+          JAR="build/libs/ValkyriaPunishments_1.21.11-26.3.jar"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "MiraPunishments v0.1.2" --notes "Compatibility release: one JAR supporting Paper/Minecraft 1.21.11 through 26.2. CI verifies both API endpoints; production bytecode remains Java 21 compatible."
+            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "ValkyriaPunishments v0.1.2" --notes "Compatibility release: one JAR supporting Paper/Minecraft 1.21.11 through 26.3. CI verifies both API endpoints; production bytecode remains Java 21 compatible."
           fi
+      - name: Verify published release asset
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download valkyria-modern-1.21.11-26.3 --pattern ValkyriaPunishments_1.21.11-26.3.jar --dir verified-release --clobber
+          test -s verified-release/ValkyriaPunishments_1.21.11-26.3.jar
+          sha256sum verified-release/ValkyriaPunishments_1.21.11-26.3.jar
+          jar tf verified-release/ValkyriaPunishments_1.21.11-26.3.jar | grep -Fx 'gg/valkyria/punishments/ValkyriaPunishmentsPlugin.class'

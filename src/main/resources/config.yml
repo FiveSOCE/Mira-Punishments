@@ -6,4 +6,4 @@ expiry:
   emit-events: true
 
 messages:
-  prefix: '&5&lMira &8>> &r'
+  prefix: '&5&lValkyria &8>> &r'
