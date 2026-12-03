@@ -7,9 +7,9 @@ ValkyriaPunishments provides persistent moderation cases for bans, mutes, warnin
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraPunishments_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Punishments/releases/download/dev-1.18.2/MiraPunishments_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaPunishments_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Punishments/actions) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaPunishments_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Punishments/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaPunishments_1.21.11-26.3.jar) |
 
-**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
+**Build status:** Modern build passed ([CI run 46871141804](https://github.com/FiveSOCE/Valkyria-Punishments/actions/runs/46871141804)), source `224dc57ab8896137df5a3f722822544457366955`. Published JAR SHA-256: `bf21e0e5f07ee1e090ee6005f7c96383f96783081d27b050dd2a6ceecf232470`. In-game testing remains outstanding.
 
 [Legacy source](https://github.com/FiveSOCE/Valkyria-Punishments/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Punishments) · [All releases](https://github.com/FiveSOCE/Valkyria-Punishments/releases)
 
