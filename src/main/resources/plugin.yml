@@ -26,8 +26,8 @@ commands:
     permission: mirapunishments.mute
   unmute:
     description: Unmute a player
-    usage: /unmute <player>
-    permission: mirapunishments.mute
+    usage: /unmute <player> <reason>
+    permission: valkyriapunishments.unmute
   valkyriaban:
     aliases: [miraban]
     description: Ban a player through ValkyriaPunishments
@@ -36,8 +36,8 @@ commands:
   valkyriaunban:
     aliases: [miraunban]
     description: Unban a player through ValkyriaPunishments
-    usage: /valkyriaunban <player>
-    permission: mirapunishments.ban
+    usage: /valkyriaunban <player> <reason>
+    permission: valkyriapunishments.unban
   valkyriakick:
     aliases: [mirakick]
     description: Kick a player and record the action
@@ -79,3 +79,36 @@ permissions:
     default: false
     children:
       mirapunishments.kick: true
+
+  valkyriapunishments.ban.temp:
+    default: false
+
+  valkyriapunishments.ban.permanent:
+    default: false
+
+  valkyriapunishments.mute.temp:
+    default: false
+
+  valkyriapunishments.mute.permanent:
+    default: false
+
+  valkyriapunishments.unban:
+    default: false
+
+  valkyriapunishments.unmute:
+    default: false
+
+  valkyriapunishments.reload:
+    default: false
+
+  valkyriapunishments.limit.ban.1d:
+    default: false
+
+  valkyriapunishments.limit.ban.5d:
+    default: false
+
+  valkyriapunishments.limit.mute.5h:
+    default: false
+
+  valkyriapunishments.limit.mute.1d:
+    default: false
