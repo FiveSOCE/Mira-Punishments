@@ -135,6 +135,7 @@ public class MiraPunishmentsPlugin extends JavaPlugin implements Listener, TabEx
             case "active" -> showActive(sender, args);
             case "note" -> note(sender, args);
             case "reload" -> {
+                if (!sender.hasPermission("valkyriapunishments.reload")) { msg(sender, "&cNo permission."); yield true; }
                 service.reload();
                 scanExpiries();
                 audit(sender, "PUNISHMENTS_RELOADED", "MiraPunishments", Map.of());
@@ -238,6 +239,19 @@ public class MiraPunishmentsPlugin extends JavaPlugin implements Listener, TabEx
                 msg(sender, "&cInvalid duration. Examples: 30m, 12h, 7d, 2w, perm");
                 return true;
             }
+            String permission = "valkyriapunishments." + type.name().toLowerCase(Locale.ROOT) + (duration == 0 ? ".permanent" : ".temp");
+            if (!sender.hasPermission(permission)) { msg(sender, "&cNo permission for this punishment duration."); return true; }
+            if (duration > 0 && sender instanceof Player) {
+                long max = 0L;
+                if (type == PunishmentType.BAN) {
+                    if (sender.hasPermission("valkyriapunishments.limit.ban.1d")) max = 86400000L;
+                    if (sender.hasPermission("valkyriapunishments.limit.ban.5d")) max = 432000000L;
+                } else {
+                    if (sender.hasPermission("valkyriapunishments.limit.mute.5h")) max = 18000000L;
+                    if (sender.hasPermission("valkyriapunishments.limit.mute.1d")) max = 86400000L;
+                }
+                if (duration > max) { msg(sender, "&cDuration exceeds your authorised limit."); return true; }
+            }
             expiresAt = duration <= 0 ? 0L : safeExpiry(duration);
             reasonStart = 2;
         }
@@ -291,8 +305,8 @@ public class MiraPunishmentsPlugin extends JavaPlugin implements Listener, TabEx
     }
 
     private boolean revoke(CommandSender sender, String[] args, PunishmentType type) {
-        if (args.length < 1) {
-            msg(sender, "&ePlayer required.");
+        if (args.length < 2) {
+            msg(sender, "&ePlayer and removal reason required.");
             return true;
         }
         OfflinePlayer target = resolve(args[0]);
@@ -300,11 +314,14 @@ public class MiraPunishmentsPlugin extends JavaPlugin implements Listener, TabEx
             msg(sender, "&cPlayer not found.");
             return true;
         }
+        if (!sender.hasPermission(type == PunishmentType.BAN ? "valkyriapunishments.unban" : "valkyriapunishments.unmute")) { msg(sender, "&cNo permission."); return true; }
+        String removalReason = String.join(" ", Arrays.copyOfRange(args, 1, args.length)).trim();
+        if (removalReason.isBlank()) { msg(sender, "&cReason required."); return true; }
         List<Punishment> revoked = service.revoke(target.getUniqueId(), type, sender.getName());
         for (Punishment punishment : revoked) {
             Bukkit.getPluginManager().callEvent(new PunishmentRevokedEvent(punishment));
             audit(sender, "PUNISHMENT_REVOKED", punishment.id(),
-                    Map.of("player", punishment.player().toString(), "type", punishment.type().name()));
+                    Map.of("player", punishment.player().toString(), "type", punishment.type().name(), "reason", removalReason));
         }
         msg(sender, "&aRevoked &f" + revoked.size() + " &aactive " + type.name().toLowerCase(Locale.ROOT) + " punishment(s).");
         return true;
